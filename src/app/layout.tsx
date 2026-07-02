@@ -1,8 +1,11 @@
+import { Suspense } from 'react'
 import type { Metadata } from 'next'
 import './globals.css'
 import { AuthProvider } from '@/context/auth'
 import { ThemeProvider } from '@/context/theme'
 import { DisclaimerBanner } from '@/components/DisclaimerBanner'
+import PortfolioBar from '@/components/PortfolioBar'
+
 
 export const metadata: Metadata = {
   title: 'TalentLens — AI Hiring Intelligence for Any Role',
@@ -21,6 +24,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" suppressHydrationWarning>
       <body className="min-h-screen antialiased" suppressHydrationWarning>
+        <Suspense fallback={null}><PortfolioBar /></Suspense>
         <ThemeProvider>
           <AuthProvider>
             <DisclaimerBanner />
